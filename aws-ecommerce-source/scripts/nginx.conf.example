@@ -1,0 +1,17 @@
+# Replace placeholders; obtain a trusted certificate before enabling this configuration.
+server {
+    listen 443 ssl;
+    server_name YOUR_DOMAIN;
+    ssl_certificate /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/private.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /var/www/ecommerce;
+    index index.html;
+    location / { try_files $uri $uri/ =404; }
+    location /api/ {
+        proxy_pass http://BACKEND_PRIVATE_IP:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

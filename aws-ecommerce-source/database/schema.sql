@@ -1,0 +1,5 @@
+USE ecommerce;
+CREATE TABLE IF NOT EXISTS customers (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS products (id INT UNSIGNED PRIMARY KEY, name VARCHAR(100) NOT NULL, description VARCHAR(255) NOT NULL, price DECIMAL(10,2) NOT NULL CHECK(price>=0)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS orders (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT UNSIGNED NOT NULL, product_id INT UNSIGNED NOT NULL, quantity INT UNSIGNED NOT NULL CHECK(quantity BETWEEN 1 AND 99), unit_price DECIMAL(10,2) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(customer_id) REFERENCES customers(id), FOREIGN KEY(product_id) REFERENCES products(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO products VALUES (1,'Studio headphones','Wireless audio for everyday listening',89.00),(2,'Canvas backpack','Lightweight everyday carry',49.00),(3,'Desk lamp','Adjustable warm LED lighting',35.00),(4,'Travel tumbler','Insulated stainless steel',24.00);
